@@ -814,8 +814,8 @@
     "monitoring-usage.md": {
       "original_url": "https://code.claude.com/docs/en/monitoring-usage",
       "original_md_url": "https://code.claude.com/docs/en/monitoring-usage.md",
-      "hash": "0a2518ad20cffaedb5c22ad251d9374a6edd5edc70a10066f2723dc53acb75d4",
-      "last_updated": "2026-12-01T18:17:00.893775"
+      "hash": "77f24dd953399a90b8ba6d4e4d498ffbf9fac8b2fb430b60a65181590b13f938",
+      "last_updated": "2026-12-01T21:12:46.139656"
     },
     "network-config.md": {
       "original_url": "https://code.claude.com/docs/en/network-config",
@@ -1323,8 +1323,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-01T18:17:59.153008",
-    "fetch_duration_seconds": 138.222038,
+    "last_fetch_completed": "2026-12-01T21:13:31.193476",
+    "fetch_duration_seconds": 117.889814,
     "total_pages_discovered": 220,
     "pages_fetched_successfully": 221,
     "pages_failed": 0,
@@ -1334,7 +1334,7 @@
     "total_files": 220,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-01T18:17:59.153031",
+  "last_updated": "2026-12-01T21:13:31.193510",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
