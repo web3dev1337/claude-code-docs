@@ -321,8 +321,8 @@
     "changelog.md": {
       "original_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "original_raw_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "hash": "40bc985d0188301935937a9063dbd7721f6b16aeaf672bb64efaf55adf493c5e",
-      "last_updated": "2026-12-03T21:12:32.118180",
+      "hash": "01193348e2644f688fae1ca57858414de94dc95cc130d1ef5a8b936c2f5e42f1",
+      "last_updated": "2026-12-04T21:10:36.038009",
       "source": "claude-code-repository"
     },
     "channels.md": {
@@ -778,8 +778,8 @@
     "mcp.md": {
       "original_url": "https://code.claude.com/docs/en/mcp",
       "original_md_url": "https://code.claude.com/docs/en/mcp.md",
-      "hash": "a34b7577e185d2f250863c41d80318b3018e47e3c98f1768df95b878880ccc38",
-      "last_updated": "2026-12-04T18:12:50.545708"
+      "hash": "6c49c6d48f5e5e07051968231c9526958f75428cca8d217b4a4fb5279d90ae1f",
+      "last_updated": "2026-12-04T21:09:46.623665"
     },
     "mcp-quickstart.md": {
       "original_url": "https://code.claude.com/docs/en/mcp-quickstart",
@@ -1317,8 +1317,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-04T18:13:38.710028",
-    "fetch_duration_seconds": 119.347378,
+    "last_fetch_completed": "2026-12-04T21:10:36.038065",
+    "fetch_duration_seconds": 121.875958,
     "total_pages_discovered": 219,
     "pages_fetched_successfully": 220,
     "pages_failed": 0,
@@ -1328,7 +1328,7 @@
     "total_files": 219,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-04T18:13:38.710057",
+  "last_updated": "2026-12-04T21:10:36.038086",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
