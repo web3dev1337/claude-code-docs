@@ -706,8 +706,8 @@
     "how-claude-code-works.md": {
       "original_url": "https://code.claude.com/docs/en/how-claude-code-works",
       "original_md_url": "https://code.claude.com/docs/en/how-claude-code-works.md",
-      "hash": "281ca94a2feaf8773f8df0ab9b7c9323f5ac766310dded77a7084333eb9a0f29",
-      "last_updated": "2026-12-02T21:13:39.619423"
+      "hash": "dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7",
+      "last_updated": "2026-12-08T03:12:37.428916"
     },
     "interactive-mode.md": {
       "original_url": "https://code.claude.com/docs/en/interactive-mode",
@@ -754,8 +754,8 @@
     "llm-gateway-protocol.md": {
       "original_url": "https://code.claude.com/docs/en/llm-gateway-protocol",
       "original_md_url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
-      "hash": "cd45264f75b77c2eb7cdf6b504e35b12d3d354a33351c2d292b35dcb9e48f60a",
-      "last_updated": "2026-12-08T00:25:36.666565"
+      "hash": "3db2671fb77eb18b5dd40b6bf3b60346349b6bfb2a3c795ae7747b681bfe06ff",
+      "last_updated": "2026-12-08T03:12:41.915855"
     },
     "llm-gateway-rollout.md": {
       "original_url": "https://code.claude.com/docs/en/llm-gateway-rollout",
@@ -1317,8 +1317,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-08T00:26:27.521058",
-    "fetch_duration_seconds": 120.222733,
+    "last_fetch_completed": "2026-12-08T03:13:35.107468",
+    "fetch_duration_seconds": 125.005002,
     "total_pages_discovered": 219,
     "pages_fetched_successfully": 220,
     "pages_failed": 0,
@@ -1328,7 +1328,7 @@
     "total_files": 219,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-08T00:26:27.521078",
+  "last_updated": "2026-12-08T03:13:35.107494",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
