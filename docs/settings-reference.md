@@ -69,6 +69,7 @@ Every key below links to its entry. Scope lists the [files](https://code.claude.
 | [`copyFullResponse`](#copyfullresponse) | Make [`/copy`](https://code.claude.com/docs/en/commands) copy the full response without showing the picker | Global config settings | Global config |
 | [`copyOnSelect`](#copyonselect) | Turn off automatic copying of text you select with the mouse in [fullscreen rendering](https://code.claude.com/docs/en/fullscreen.md#use-the-mouse) and agent view | Global config settings | Global config |
 | [`crossSessionInbound`](#crosssessioninbound) | Choose whether Claude Code delivers [messages from your other sessions](https://code.claude.com/docs/en/cross-session-messaging.md#control-inbound-messages), shows a notice without delivering them, or refuses them | Agents, sessions, and worktrees | Any file |
+| [`customHeadersHelper`](#customheadershelper) | Generate rotating HTTP headers for a [gateway](https://code.claude.com/docs/en/llm-gateway) with your own command | Authentication and providers | User or managed |
 | [`defaultShell`](#defaultshell) | Choose whether Bash or PowerShell runs the shell commands you type with the [`!` prefix](https://code.claude.com/docs/en/interactive-mode#shell-mode-with-prefix) | Interface and terminal | Any file |
 | [`defaultToAgentsView`](#defaulttoagentsview) | Open [agent view](https://code.claude.com/docs/en/agent-view.md) instead of a new conversation when you run `claude` with no arguments | Global config settings | Global config |
 | [`deniedMcpServers`](#deniedmcpservers) | Block specific [MCP servers](https://code.claude.com/docs/en/mcp.md) by URL, command, or name | MCP | Any file |
@@ -3650,6 +3651,15 @@ When you set it to `true`, Claude Code changes which hooks and hook-like command
 
 The [`/goal`](https://code.claude.com/docs/en/goal) command can't run while this key is set, because it depends on hooks.
 
+#### Make force-enabled plugin hooks harder to edit
+
+If your managed settings force-enable a plugin, developers can edit its hooks when Claude Code runs it from [a copy in their `~/.claude/plugins` directory](https://code.claude.com/docs/en/plugins/loading#in-place-and-copied-plugins). Plugins from a remote marketplace run from that copy. To make a hook harder to edit, choose one of these setups:
+
+* **Move the hook to the managed settings where you set `allowManagedHooksOnly`**: it's then as hard to edit as those settings, which a developer with admin rights on the machine [can still change](https://code.claude.com/docs/en/managed-settings.md#what-a-developer-can-change). If the hook runs a script, put the script on each machine in a directory that only an administrator can write to, parent directories included.
+* **Keep the hook in a plugin**: on each machine, deploy the plugin's marketplace to a directory that only an administrator can write to, parent directories included. [Declare that directory](https://code.claude.com/docs/en/plugins/mods/admin.md#install-your-organizations-mods) by absolute path in the managed [`extraKnownMarketplaces`](#extraknownmarketplaces) setting, and list the plugin in the marketplace by relative path so that Claude Code runs it from there.
+
+If you keep the hook in a plugin that needs [Node.js packages](https://code.claude.com/docs/en/plugins/loading.md#when-the-dependency-install-runs), install them yourself in the plugin's folder inside the marketplace directory. If you also restrict marketplaces with [`strictKnownMarketplaces`](#strictknownmarketplaces), add the marketplace directory to that list, or Claude Code refuses to register the marketplace.
+
 ### `disableAllHooks`
 
 Turn off [hooks](https://code.claude.com/docs/en/hooks.md#disable-or-remove-hooks), any custom [status line](https://code.claude.com/docs/en/statusline.md), and any custom [file suggestion](#filesuggestion) command. Use it to turn all of these off temporarily without deleting them from your settings.
@@ -5362,6 +5372,39 @@ Run your own command that prints AWS credentials as JSON, so Claude Code can cal
 
 Unlike [`awsAuthRefresh`](#awsauthrefresh), Claude Code always runs this command when it's set, without checking the ambient credentials first. See [advanced credential configuration](https://code.claude.com/docs/en/amazon-bedrock.md#advanced-credential-configuration).
 
+### `customHeadersHelper`
+
+Run your own command to generate HTTP headers, for a gateway that requires a short-lived token in an extra header. The command must print a JSON object of string values, such as `{"X-Workspace-Token": "abc123"}`. Sessions that get their provider from [Claude Desktop's configuration](https://claude.com/docs/third-party/claude-desktop/configuration) or the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) ignore this key. Requires Claude Code v2.1.341 or later.
+
+Claude Code adds the headers to model requests, including ones that don't go to your gateway. If you set the key in a [managed settings file or MDM policy](https://code.claude.com/docs/en/managed-settings.md#delivery-mechanisms), they also go on [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway#send-a-short-lived-token-in-an-extra-header) requests such as sign-in. Other traffic, such as MCP, WebFetch, plugin marketplace, and telemetry requests, doesn't carry the headers. Requests that carry them don't follow redirects.
+
+* **Scope**: [`User or managed`](#scopes). If managed settings set [`ANTHROPIC_CUSTOM_HEADERS`](https://code.claude.com/docs/en/env-vars), Claude Code ignores this key outside managed settings. A command you set in the same managed settings file or MDM policy as [`forceLoginGatewayUrl`](#forcelogingatewayurl) takes precedence over [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md#settings-precedence).
+* **Type**: string, an absolute executable path or a shell command line
+* **Default**: unset
+
+```json settings.json theme={null}
+{
+  "customHeadersHelper": "/usr/local/bin/gateway-headers.sh"
+}
+```
+
+#### When the `customHeadersHelper` command reruns
+
+Claude Code caches the headers and reruns the command for a request in these cases:
+
+* The headers are older than five minutes, or the interval you set with the [`CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS`](https://code.claude.com/docs/en/env-vars) environment variable
+* A JSON Web Token (JWT) in the headers expires within 30 seconds, and had more than 30 seconds left when the command printed it
+* The request fails with `401` or `403`. If the new headers differ, Claude Code resends the request once.
+
+#### When the `customHeadersHelper` command fails
+
+Your command fails if, for example, it exits with a nonzero code, takes longer than 30 seconds, or sets an `Authorization`, `Host`, `x-api-key`, `If-*`, or `anthropic-*` header.
+
+What happens to requests depends on why the command ran:
+
+* **A rerun after five minutes or [the interval you set](#when-the-customheadershelper-command-reruns)**: requests keep the previous headers
+* **The first run, or a rerun for an expiring JWT, `401`, or `403`**: requests go out without the command's headers, and `/status` shows the error
+
 ### `enforceAnthropicSignIn`
 
 Require a claude.ai login on Anthropic's API, or an [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) sign-in. An Enterprise Admin Console sign-in meets the requirement only when you list your organization in [`forceLoginOrgUUID`](#forceloginorguuid) or [`allowedAdminConsoleOrgUUIDs`](#allowedadminconsoleorguuids) and leave [`policyHelper`](#policyhelper) unset. Requires Claude Code v2.1.329 or later.
@@ -5905,7 +5948,7 @@ This table shows how Claude Code combines keys under `"merge"`. The restriction 
 | Restriction allowlists | Takes the list whole from the highest source that sets it, without adding entries from lower sources. When the highest source doesn't set one, takes it whole from the next source down | [`availableModels`](#availablemodels), [`allowedMcpServers`](#allowedmcpservers), [`allowedProviders`](#allowedproviders), [`strictKnownMarketplaces`](#strictknownmarketplaces), [`allowedChannelPlugins`](#allowedchannelplugins), and the [`fallbackModel`](#fallbackmodel) chain |
 | Values taken whole | Takes the value whole from the highest source that sets it, without combining entries or fields from lower sources. When the highest source doesn't set it, takes it whole from the next source down | [`sandbox.credentials.awsPairs`](#sandbox-credentials-awspairs), [`sandbox.ripgrep`](#sandbox-ripgrep) |
 | Provided MCP servers | Combines the server names from every source. When two sources set the same name, applies the higher source's whole entry | [`managedMcpServers`](#managedmcpservers) |
-| Read from the highest-priority source only | Reads the key only from the highest-priority source that carries a policy key, so a lower source's value is ignored even when the highest source sets none | [`apiKeyHelper`](#apikeyhelper), [`awsAuthRefresh`](#awsauthrefresh), [`awsCredentialExport`](#awscredentialexport), [`gcpAuthRefresh`](#gcpauthrefresh), [`otelHeadersHelper`](#otelheadershelper), `proxyAuthHelper`, [`parentSettingsBehavior`](#parentsettingsbehavior), [`modelPicker`](#modelpicker), [`policyHelper`](#policyhelper), [`permissions.defaultMode`](#permissions-defaultmode) |
+| Read from the highest-priority source only | Reads the key only from the highest-priority source that carries a policy key, so a lower source's value is ignored even when the highest source sets none | [`apiKeyHelper`](#apikeyhelper), [`awsAuthRefresh`](#awsauthrefresh), [`awsCredentialExport`](#awscredentialexport), [`gcpAuthRefresh`](#gcpauthrefresh), [`otelHeadersHelper`](#otelheadershelper), `proxyAuthHelper`, [`parentSettingsBehavior`](#parentsettingsbehavior), [`modelPicker`](#modelpicker), [`policyHelper`](#policyhelper), [`permissions.defaultMode`](#permissions-defaultmode), `customHeadersHelper`. The [`customHeadersHelper` Scope note](#customheadershelper) gives an exception for a command set in the same source as `forceLoginGatewayUrl`. |
 | `env` | [Merges per variable across admin sources](https://code.claude.com/docs/en/managed-settings.md#keys-read-from-every-admin-source), under both `"first-wins"` and `"merge"` | [`env`](#env) |
 | Other strings, numbers, and Booleans | Takes the value from the highest source that sets it | [`cleanupPeriodDays`](#cleanupperioddays), [`model`](#model) |
 
