@@ -1288,8 +1288,8 @@
     "vs-code.md": {
       "original_url": "https://code.claude.com/docs/en/vs-code",
       "original_md_url": "https://code.claude.com/docs/en/vs-code.md",
-      "hash": "30c558973fc0d524697a3103803b7ce5d98b64704bc335cdedd4b772817ea638",
-      "last_updated": "2026-12-09T03:15:55.713367"
+      "hash": "9b7afa5f84f771d01bb25231b960e99dc1438026591a1fcd69df08974f6e971d",
+      "last_updated": "2026-12-09T15:13:07.832590"
     },
     "web-quickstart.md": {
       "original_url": "https://code.claude.com/docs/en/web-quickstart",
@@ -1317,8 +1317,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-09T12:18:43.732703",
-    "fetch_duration_seconds": 119.207274,
+    "last_fetch_completed": "2026-12-09T15:13:10.210135",
+    "fetch_duration_seconds": 126.098393,
     "total_pages_discovered": 219,
     "pages_fetched_successfully": 220,
     "pages_failed": 0,
@@ -1328,7 +1328,7 @@
     "total_files": 219,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-09T12:18:43.732733",
+  "last_updated": "2026-12-09T15:13:10.210157",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
