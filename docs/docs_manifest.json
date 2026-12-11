@@ -778,8 +778,8 @@
     "mcp.md": {
       "original_url": "https://code.claude.com/docs/en/mcp",
       "original_md_url": "https://code.claude.com/docs/en/mcp.md",
-      "hash": "8cf7e451a967147f4a596fe9cb67d37fa175afb4f325ba04bbb0a4af635a58d3",
-      "last_updated": "2026-12-11T03:15:27.652219"
+      "hash": "9a67e4adf459fc6ac2c33628e8dd8c66ea3d259f482f71b5601c3b41a741f62c",
+      "last_updated": "2026-12-11T12:17:11.736426"
     },
     "mcp-quickstart.md": {
       "original_url": "https://code.claude.com/docs/en/mcp-quickstart",
@@ -1335,8 +1335,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-11T09:14:16.528666",
-    "fetch_duration_seconds": 117.820758,
+    "last_fetch_completed": "2026-12-11T12:18:00.976897",
+    "fetch_duration_seconds": 118.914839,
     "total_pages_discovered": 222,
     "pages_fetched_successfully": 223,
     "pages_failed": 0,
@@ -1346,7 +1346,7 @@
     "total_files": 222,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-11T09:14:16.528696",
+  "last_updated": "2026-12-11T12:18:00.976923",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
