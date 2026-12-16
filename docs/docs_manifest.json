@@ -550,8 +550,8 @@
     "desktop.md": {
       "original_url": "https://code.claude.com/docs/en/desktop",
       "original_md_url": "https://code.claude.com/docs/en/desktop.md",
-      "hash": "51a3537c886cac550d563be2a444ea88578c586eec67180dd86ca2a6eb66337a",
-      "last_updated": "2026-12-15T21:10:49.378670"
+      "hash": "c32fbdd5674cb2087e8fd774cb736fed513380907ac97247678a7c026e5fd27f",
+      "last_updated": "2026-12-16T03:10:36.691622"
     },
     "desktop-ios-simulator.md": {
       "original_url": "https://code.claude.com/docs/en/desktop-ios-simulator",
@@ -586,8 +586,8 @@
     "desktop-ssh-admin.md": {
       "original_url": "https://code.claude.com/docs/en/desktop-ssh-admin",
       "original_md_url": "https://code.claude.com/docs/en/desktop-ssh-admin.md",
-      "hash": "39c348ec6f33067d3568d81ede3a61a41167a817ee09e4f9ab1e3787ca98502f",
-      "last_updated": "2026-12-15T18:14:58.171179"
+      "hash": "bcf4d41201ede28674a64140d05803f5bd2955a494ac066b27aa708715c8ef7d",
+      "last_updated": "2026-12-16T03:10:39.916807"
     },
     "desktop-ssh-troubleshooting.md": {
       "original_url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting",
@@ -634,8 +634,8 @@
     "feature-availability.md": {
       "original_url": "https://code.claude.com/docs/en/feature-availability",
       "original_md_url": "https://code.claude.com/docs/en/feature-availability.md",
-      "hash": "9735acbd461166987610e83c6f4be878c83ed6c5863fb97a326dbfc2c80656f8",
-      "last_updated": "2026-12-15T21:10:56.915233"
+      "hash": "fe5a9b2dbc048ea58c17a7c84defeee8cd222a1e84882660161138da6b9d9db4",
+      "last_updated": "2026-12-16T03:10:44.322139"
     },
     "features-overview.md": {
       "original_url": "https://code.claude.com/docs/en/features-overview",
@@ -712,8 +712,8 @@
     "hooks.md": {
       "original_url": "https://code.claude.com/docs/en/hooks",
       "original_md_url": "https://code.claude.com/docs/en/hooks.md",
-      "hash": "ba866e463ff528275d0f488b24ecf7ef2ba8fb7dc799f421747608c56fbf12ed",
-      "last_updated": "2026-12-16T00:26:37.879554"
+      "hash": "143858af8e8831f1379710694d9c89ddbde804090ea8c4aa6c201bd129f519cd",
+      "last_updated": "2026-12-16T03:10:51.372435"
     },
     "hooks-guide.md": {
       "original_url": "https://code.claude.com/docs/en/hooks-guide",
@@ -856,8 +856,8 @@
     "permission-modes.md": {
       "original_url": "https://code.claude.com/docs/en/permission-modes",
       "original_md_url": "https://code.claude.com/docs/en/permission-modes.md",
-      "hash": "73288dea2828b09b971e3d6bf860d629f4941daf2a01241d5080a15b41b75283",
-      "last_updated": "2026-12-16T00:26:50.682161"
+      "hash": "f96e75129bfa6f2468078de965a9383b5ed16f2a1f24e2902b6c1be6141a2586",
+      "last_updated": "2026-12-16T03:11:04.362260"
     },
     "permissions.md": {
       "original_url": "https://code.claude.com/docs/en/permissions",
@@ -898,8 +898,8 @@
     "plugins__code-intelligence.md": {
       "original_url": "https://code.claude.com/docs/en/plugins/code-intelligence",
       "original_md_url": "https://code.claude.com/docs/en/plugins/code-intelligence.md",
-      "hash": "e2bd9992c7f19460b68d70f26cee8a7185582ae97d0c2c2ffc39360f08c65fe3",
-      "last_updated": "2026-12-11T03:15:37.128470"
+      "hash": "4d154470695d088211a0cd348da527a0bb14756f58d304717aa99da30e920eee",
+      "last_updated": "2026-12-16T03:11:08.157782"
     },
     "plugins__components.md": {
       "original_url": "https://code.claude.com/docs/en/plugins/components",
@@ -1066,8 +1066,8 @@
     "pr-steward-pull-requests.md": {
       "original_url": "https://code.claude.com/docs/en/pr-steward-pull-requests",
       "original_md_url": "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
-      "hash": "8d2c50037ba63c36852e2a088c93c72298c561bd37e80c1e1ed278f1b7451b47",
-      "last_updated": "2026-12-11T03:15:52.663255"
+      "hash": "ac43d21e040fef441d1c72c82763e44ee2d08b0bf6b900c9d9a42a715c5dcf87",
+      "last_updated": "2026-12-16T03:11:23.309871"
     },
     "pr-steward-security.md": {
       "original_url": "https://code.claude.com/docs/en/pr-steward-security",
@@ -1240,8 +1240,8 @@
     "settings-reference.md": {
       "original_url": "https://code.claude.com/docs/en/settings-reference",
       "original_md_url": "https://code.claude.com/docs/en/settings-reference.md",
-      "hash": "9faa4cfbde32e8f624df46f6c3e9b97d6d2057459dcd0b46391c58e98e07373a",
-      "last_updated": "2026-12-16T00:27:25.007689"
+      "hash": "d5c54d09692bedc96fddbf8c0668de86ba7dee3d9896602fab1de8dd6967065c",
+      "last_updated": "2026-12-16T03:11:38.980633"
     },
     "setup.md": {
       "original_url": "https://code.claude.com/docs/en/setup",
@@ -1252,8 +1252,8 @@
     "share-sessions.md": {
       "original_url": "https://code.claude.com/docs/en/share-sessions",
       "original_md_url": "https://code.claude.com/docs/en/share-sessions.md",
-      "hash": "08d72087ed0fd8f8c489c29ae8bc933c84726690be56e38beff01f811722a414",
-      "last_updated": "2026-12-11T03:16:07.981614"
+      "hash": "05860d773deed3c9423b8b9e202c4d088bea67e1d07abb1060b30ad7fad220e5",
+      "last_updated": "2026-12-16T03:11:40.064327"
     },
     "ship-command.md": {
       "original_url": "https://code.claude.com/docs/en/ship-command",
@@ -1300,8 +1300,8 @@
     "tools-reference.md": {
       "original_url": "https://code.claude.com/docs/en/tools-reference",
       "original_md_url": "https://code.claude.com/docs/en/tools-reference.md",
-      "hash": "e76945940281eff3788742b41f01574b050f9c334e9b649e9f5488dd168c9188",
-      "last_updated": "2026-12-16T00:27:30.354751"
+      "hash": "5d8a44bf02272967409bbcffa7723eeaf719514d01b10b53f384e8895c0a1617",
+      "last_updated": "2026-12-16T03:11:44.403643"
     },
     "troubleshoot-install.md": {
       "original_url": "https://code.claude.com/docs/en/troubleshoot-install",
@@ -1377,8 +1377,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-16T00:27:36.855378",
-    "fetch_duration_seconds": 122.74981,
+    "last_fetch_completed": "2026-12-16T03:11:50.935026",
+    "fetch_duration_seconds": 124.125258,
     "total_pages_discovered": 229,
     "pages_fetched_successfully": 230,
     "pages_failed": 0,
@@ -1388,7 +1388,7 @@
     "total_files": 229,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-16T00:27:36.855406",
+  "last_updated": "2026-12-16T03:11:50.935048",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
