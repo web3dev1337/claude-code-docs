@@ -297,8 +297,8 @@
     "auto-mode-classifier-billing.md": {
       "original_url": "https://code.claude.com/docs/en/auto-mode-classifier-billing",
       "original_md_url": "https://code.claude.com/docs/en/auto-mode-classifier-billing.md",
-      "hash": "0c64e707a41ea86f1dc3d7c8925422b090ee38678327f85a73723ce8a2d43092",
-      "last_updated": "2026-12-11T03:14:42.590617"
+      "hash": "5d51a3cd059fe3973f4bcb2e188297e7da0c54965fe91b2c2b40af0a4e82bfdb",
+      "last_updated": "2026-12-16T18:10:22.052914"
     },
     "auto-mode-config.md": {
       "original_url": "https://code.claude.com/docs/en/auto-mode-config",
@@ -436,8 +436,8 @@
     "cloud-environments.md": {
       "original_url": "https://code.claude.com/docs/en/cloud-environments",
       "original_md_url": "https://code.claude.com/docs/en/cloud-environments.md",
-      "hash": "e9805a7cc08e93301b45f24a7b1c3c041158d515669d0a12a070a64f7c8df5f9",
-      "last_updated": "2026-12-16T15:08:36.237296"
+      "hash": "b89d6908c701b1ee2f787bd24421ec15d78b963dd3fee140eecfedc755813988",
+      "last_updated": "2026-12-16T18:10:35.242229"
     },
     "code-mode.md": {
       "original_url": "https://code.claude.com/docs/en/code-mode",
@@ -772,8 +772,8 @@
     "llm-gateway-protocol.md": {
       "original_url": "https://code.claude.com/docs/en/llm-gateway-protocol",
       "original_md_url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
-      "hash": "70c3353a77abbfe8386b9e52d2823d36f95584be66cd2f19798b3d5ce0dfc0f4",
-      "last_updated": "2026-12-16T00:26:43.203199"
+      "hash": "662e62a859120d0a83f0bfdf8e3ae8703ecdd3010f992b762411b8df09a6b44c",
+      "last_updated": "2026-12-16T18:11:07.165200"
     },
     "llm-gateway-rollout.md": {
       "original_url": "https://code.claude.com/docs/en/llm-gateway-rollout",
@@ -796,8 +796,8 @@
     "mcp.md": {
       "original_url": "https://code.claude.com/docs/en/mcp",
       "original_md_url": "https://code.claude.com/docs/en/mcp.md",
-      "hash": "c3a363628ed27a61b85d03883bb8a2313ed555323c895324b49e249ccea1d67a",
-      "last_updated": "2026-12-16T15:09:08.705365"
+      "hash": "9af536e60ce5dd8777aa9c9f199d757b7eaf2bdb7dc91a4a236655d86268fa70",
+      "last_updated": "2026-12-16T18:11:09.500271"
     },
     "mcp-quickstart.md": {
       "original_url": "https://code.claude.com/docs/en/mcp-quickstart",
@@ -1377,8 +1377,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-16T15:10:00.712837",
-    "fetch_duration_seconds": 123.972792,
+    "last_fetch_completed": "2026-12-16T18:12:04.768413",
+    "fetch_duration_seconds": 133.028244,
     "total_pages_discovered": 229,
     "pages_fetched_successfully": 230,
     "pages_failed": 0,
@@ -1388,7 +1388,7 @@
     "total_files": 229,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-16T15:10:00.712862",
+  "last_updated": "2026-12-16T18:12:04.768439",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
