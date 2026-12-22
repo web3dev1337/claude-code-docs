@@ -2484,24 +2484,32 @@ Claude Code doesn't read exit code 2 as a decision on this event. To grant or de
 
 #### Permission update entries
 
-The `updatedPermissions` output field and the [`permission_suggestions` input field](#permissionrequest-input) both use the same array of entry objects. Each entry has a `type` that determines its other fields, and a `destination` that controls where the change is written.
+To change permission rules, the permission mode, or working directories when your hook allows a request, return an array of entries in the `updatedPermissions` field. The [`permission_suggestions` input field](#permissionrequest-input) uses the same entries, so your hook can return one as is.
+
+An entry's `type` field determines its other fields:
 
 | `type` | Fields | Effect |
 | :- | :- | :- |
-| `addRules` | `rules`, `behavior`, `destination` | Adds permission rules. `rules` is an array of `{toolName, ruleContent?}` objects. Omit `ruleContent` to match the whole tool. `behavior` is `"allow"`, `"deny"`, or `"ask"` |
+| `addRules` | `rules`, `behavior`, `destination` | Adds permission rules. `behavior` is `"allow"`, `"deny"`, or `"ask"` |
 | `replaceRules` | `rules`, `behavior`, `destination` | Replaces all rules of the given `behavior` at the `destination` with the provided `rules` |
 | `removeRules` | `rules`, `behavior`, `destination` | Removes matching rules of the given `behavior` |
 | `setMode` | `mode`, `destination` | Changes the permission mode. Valid modes are `default`, `auto`, `acceptEdits`, `dontAsk`, `bypassPermissions`, `plan`, and `manual` as an alias for `default` |
 | `addDirectories` | `directories`, `destination` | Adds working directories. `directories` is an array of path strings |
 | `removeDirectories` | `directories`, `destination` | Removes working directories |
 
-In `rules`, for a [permission rule](https://code.claude.com/docs/en/permissions.md#permission-rule-syntax) written `Tool(specifier)`, `toolName` is the tool's name and `ruleContent` is the specifier:
+##### Write permission rules as objects
+
+In an entry's `rules` array, write each [permission rule](https://code.claude.com/docs/en/permissions.md#permission-rule-syntax) as an object.
+
+Put the tool's name in `toolName` and any specifier in `ruleContent`:
 
 * `Bash(npm test)`: `{ "toolName": "Bash", "ruleContent": "npm test" }`
 * `Bash` or `Bash(*)`: `{ "toolName": "Bash" }`, because both match the whole tool
-* `mcp__github__get_issue`: `{ "toolName": "mcp__github__get_issue" }`
+* `mcp__github__get_issue`: `{ "toolName": "mcp__github__get_issue" }`, because an allow rule for an [MCP tool](https://code.claude.com/docs/en/permissions.md#mcp) matches only when you omit `ruleContent`
 
-Leave `ruleContent` out of an allow rule for an [MCP tool](https://code.claude.com/docs/en/permissions.md#mcp). If you add it, the rule doesn't match any call.
+##### When a `setMode` entry is ignored
+
+In [Claude Desktop v5.1231.0](https://code.claude.com/docs/en/desktop.md#check-your-version) or later, Claude Code ignores a hook's `setMode` entry in local sessions and in SSH sessions to macOS or Linux. After your hook approves, [select a permission mode that Desktop lists](https://code.claude.com/docs/en/desktop.md#choose-a-permission-mode).
 
 > [!NOTE]
 >
@@ -2509,16 +2517,16 @@ Leave `ruleContent` out of an allow rule for an [MCP tool](https://code.claude.c
 >
 > `bypassPermissions` is never persisted as `defaultMode` regardless of `destination`.
 
-The `destination` field on every entry determines whether the change stays in memory or persists to a settings file.
+##### Choose where a permission update is saved
+
+Set the `destination` field on every entry to choose whether Claude Code saves the change to a settings file:
 
 | `destination` | Writes to |
 | :- | :- |
-| `session` | in-memory only, discarded when the session ends |
+| `session` | no settings file |
 | `localSettings` | `.claude/settings.local.json` |
 | `projectSettings` | `.claude/settings.json` |
 | `userSettings` | `~/.claude/settings.json` |
-
-A hook can echo one of the `permission_suggestions` it received as its own `updatedPermissions` output.
 
 ### PostToolUse
 
