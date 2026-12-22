@@ -1112,7 +1112,7 @@ models:
 
 Each key under `upstream_model` must match the `name` of a configured upstream, which defaults to the provider name. A key that matches no upstream fails boot, so omit the lines for providers you don't use.
 
-To let developers use the `fable` alias with `auto_include_builtin_models: false`, add a `claude-fable-5` entry to `models`. That's the ID the [`fable` alias](https://code.claude.com/docs/en/model-config#fable-alias-resolution) resolves to for developers signed in to the gateway. Without it, their messages fail with an error that starts with `API Error: 400 model claude-fable-5 is not in the operator's model allowlist`.
+To let developers use the `fable` alias with `auto_include_builtin_models: false`, add a `claude-fable-5` entry to the model list. That's the ID that the [alias](https://code.claude.com/docs/en/model-config.md#fable-alias-resolution) resolves to for developers signed in to the gateway. If the list has no Fable 5 entry, their messages fail with an error that starts with `API Error: 400 model claude-fable-5 is not in the operator's model allowlist`.
 
 #### Offer Opus 5.6 or Sonnet 5.6
 
@@ -1652,7 +1652,7 @@ The variable also reaches the terminal sessions of developers the policy matches
 
 To have the gateway reject most programs other than Claude Code, set `require_loaded_settings: true` beside `policies`. The gateway then returns `403` for model requests without a header that Claude Code sends once it has loaded your managed settings. Requires at least one policy with Claude Code settings, and Claude Code v2.1.340 or later on every gateway replica.
 
-A program that copies the header gets through. The gateway checks only developers who match a policy with Claude Code settings.
+A program that copies the header gets through. The gateway checks only developers who match a policy with Claude Code settings. If you add a policy to check more developers, copy into it the deny rules, hooks, and other settings you need from developers' [MDM or `managed-settings.json` policy](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy). When the gateway delivers settings, Claude Code by default [ignores most keys in those sources](#precedence-with-other-managed-sources).
 
 To avoid disrupting your developers' work, complete these steps in order before you turn the setting on:
 
@@ -1660,18 +1660,6 @@ To avoid disrupting your developers' work, complete these steps in order before 
 2. Have developers update Claude Desktop to v18.57950.0 or later, and [serve its configuration from this gateway](#claude-desktop-overlay).
 3. Add `CLAUDE_CODE_GATEWAY_HINT_HEADERS: "1"` to `env` in each policy with Claude Code settings. Then wait an hour so that open sessions load it. Developers on Claude Code before v2.1.340 see a prompt to approve this variable, and Claude Code exits if they decline.
 4. Tell developers that `claude plugin eval` stops working.
-
-After you complete these steps, this example turns the setting on for every developer:
-
-```yaml theme={null}
-managed:
-  require_loaded_settings: true
-  policies:
-    - match: {}
-      cli:
-        env:
-          CLAUDE_CODE_GATEWAY_HINT_HEADERS: "1"
-```
 
 #### Precedence with other managed sources
 
