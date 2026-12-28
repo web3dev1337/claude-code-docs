@@ -1042,8 +1042,8 @@
     "plugins__security.md": {
       "original_url": "https://code.claude.com/docs/en/plugins/security",
       "original_md_url": "https://code.claude.com/docs/en/plugins/security.md",
-      "hash": "44d5dacbd0944b49136c0924524c5c6836ce82617871fff037c1bb52e0699bc7",
-      "last_updated": "2026-12-18T21:08:42.607022"
+      "hash": "0d40045d2a580e0b6e76c9cbaba07190342b225a01f56a4e6f4553460a4cabc1",
+      "last_updated": "2026-12-28T03:13:52.797949"
     },
     "plugins__troubleshooting.md": {
       "original_url": "https://code.claude.com/docs/en/plugins/troubleshooting",
@@ -1264,8 +1264,8 @@
     "sessions.md": {
       "original_url": "https://code.claude.com/docs/en/sessions",
       "original_md_url": "https://code.claude.com/docs/en/sessions.md",
-      "hash": "1ec35747015850f94a7361f2efb6bb5f5ce6a098359fe9e5b40c1dab5ad82181",
-      "last_updated": "2026-12-23T00:24:31.517017"
+      "hash": "461b7a855e8300f79c0b951d939d6e85f67a3e6f58b8b0cb0cec30a039eda537",
+      "last_updated": "2026-12-28T03:14:18.464983"
     },
     "settings.md": {
       "original_url": "https://code.claude.com/docs/en/settings",
@@ -1348,8 +1348,8 @@
     "troubleshoot-install.md": {
       "original_url": "https://code.claude.com/docs/en/troubleshoot-install",
       "original_md_url": "https://code.claude.com/docs/en/troubleshoot-install.md",
-      "hash": "4d5eab70637d7cf7a58815c4ef0ef812d4b7399909b6b405f1346b1da84fee0f",
-      "last_updated": "2026-12-23T00:24:38.987961"
+      "hash": "10f6c91ab1014f8607393a121d0ed8d229e96e706f0c102549eabd08aa03d7a8",
+      "last_updated": "2026-12-28T03:14:26.949081"
     },
     "troubleshooting.md": {
       "original_url": "https://code.claude.com/docs/en/troubleshooting",
@@ -1419,8 +1419,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-28T00:27:30.982154",
-    "fetch_duration_seconds": 126.848102,
+    "last_fetch_completed": "2026-12-28T03:14:33.173696",
+    "fetch_duration_seconds": 136.529337,
     "total_pages_discovered": 236,
     "pages_fetched_successfully": 237,
     "pages_failed": 0,
@@ -1430,7 +1430,7 @@
     "total_files": 236,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-28T00:27:30.982182",
+  "last_updated": "2026-12-28T03:14:33.173729",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
