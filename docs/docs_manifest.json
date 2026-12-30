@@ -1419,8 +1419,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-30T03:13:09.159169",
-    "fetch_duration_seconds": 131.170613,
+    "last_fetch_completed": "2026-12-30T06:17:26.247458",
+    "fetch_duration_seconds": 130.850437,
     "total_pages_discovered": 236,
     "pages_fetched_successfully": 237,
     "pages_failed": 0,
@@ -1430,7 +1430,7 @@
     "total_files": 236,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-30T03:13:09.159204",
+  "last_updated": "2026-12-30T06:17:26.247483",
   "base_url": "https://raw.githubusercontent.com/web3dev1337/claude-code-docs/main/docs/",
   "github_repository": "web3dev1337/claude-code-docs",
   "github_ref": "main",
